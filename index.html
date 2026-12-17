@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0051BA">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; img-src 'self' data: https://tile.openstreetmap.de; style-src 'self' 'unsafe-inline'">
+<title>SR&amp;C · INTEX Portfolio</title>
+<link rel="icon" href="brand/sr-and-c-favicon-32.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/demo.css">
+<script defer src="vendor/leaflet/leaflet.js"></script>
+<script defer src="js/admin-view.js"></script>
+<script defer src="js/staff-view.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/consent.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/field.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<aside id="demo"><span>INTEX academic demo · Fictional data · Not an operational nonprofit site</span>
+<nav aria-label="Portfolio demo"><a href="#/">Public site</a><a href="#/admin">Admin</a><a href="#/field">Field worker</a><button id="reset">Reset Demo</button></nav></aside>
+<noscript>Enable JavaScript to explore the interactive portfolio.</noscript>
+<template id="page-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <a class="brand" href="/" aria-label="Solomon Rise &amp; Care home">
+    <img src="brand/srca-wordmark.svg" alt="" width="176" height="60">
+  </a>
+  <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+    <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span data-nav-label>Menu</span>
+  </button>
+  <nav id="primary-navigation" aria-label="Main navigation">
+    <a href="/about">About Us</a>
+    <a href="/map">Our Work</a>
+    <a href="/partnerships">Partnerships</a>
+    <a class="nav-partner" href="/partner">Partner with us</a>
+  </nav>
+</header>
+
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-visual">
+        <img class="hero-banner" src="images/coast.png" alt="Illustrative island coastline and schoolhouse" width="2172" height="724" fetchpriority="high" decoding="async">
+        <h1 class="hero-banner-title">Rising together.<br>Caring forever.</h1>
+      </div>
+      <div class="hero-inner wrap">
+        <div class="hero-content">
+          <p class="eyebrow">Faith, compassion and service in the Solomon Islands</p>
+          <p class="hero-copy">We support Solomon Islands families with education, safe homes, clean water, sanitation and emergency aid—building dignity and self-reliance.</p>
+          <div class="button-row">
+            <a class="button button-light" href="#home-island-map">Explore island projects</a>
+            <a class="button button-quiet" href="/partner">Start a partnership</a>
+            <a class="hero-about-link" href="/about">Learn about our mission</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-band" aria-labelledby="metrics-title">
+      <div class="wrap">
+        <div class="metrics-heading">
+          <p class="eyebrow">Illustrative impact</p>
+          <h2 id="metrics-title">Solomon Rise &amp; Care at a glance</h2>
+        </div>
+        <ul class="metrics-grid">
+          <li class="metric-card metric-card--navy">
+            <p class="metric-value"><span data-count-up data-target="105" aria-hidden="true">105</span><span class="sr-only">105</span></p>
+            <p class="metric-label">WASH stations built with water, toilets, showers and sinks, serving 450+ people.</p>
+          </li>
+          <li class="metric-card metric-card--blue">
+            <p class="metric-value"><span data-count-up data-target="977" aria-hidden="true">977</span><span class="sr-only">977</span></p>
+            <p class="metric-label">Children kept in school through school fees.</p>
+          </li>
+          <li class="metric-card metric-card--green">
+            <p class="metric-value"><span data-count-up data-target="110" aria-hidden="true">110</span><span class="sr-only">110</span></p>
+            <p class="metric-label">Local employees, all members of the Church.</p>
+          </li>
+          <li class="metric-card metric-card--gold">
+            <p class="metric-value"><span data-count-up data-target="65" aria-hidden="true">65</span><span class="sr-only">65</span></p>
+            <p class="metric-label">Widows and single mothers receiving food support.</p>
+          </li>
+          <li class="metric-card metric-card--navy">
+            <p class="metric-value"><span data-count-up data-target="600" data-suffix="+" aria-hidden="true">600+</span><span class="sr-only">More than 600</span></p>
+            <p class="metric-label">Microloans provided to start small businesses.</p>
+          </li>
+        </ul>
+        <p class="metrics-source">Figures shown as reported in SR&amp;C source materials.</p>
+      </div>
+    </section>
+
+    <section id="home-island-map" class="section wrap home-map-section" aria-labelledby="home-map-title">
+      <div class="section-heading">
+        <p class="eyebrow">Explore our work</p>
+        <h2 id="home-map-title">Island projects, shaped by local priorities.</h2>
+        <p class="privacy-note">The map shows broad island areas only, not exact project locations.</p>
+      </div>
+      <section class="island-choices" aria-labelledby="island-choices-title">
+  <div class="island-choices-heading">
+    <h2 id="island-choices-title">Choose an island zone</h2>
+    <p>Select a zone here or directly on the map.</p>
+  </div>
+  <div id="island-choice-buttons" class="island-choice-buttons" role="group" aria-label="Island zones">
+    <p class="muted">Loading island zones…</p>
+  </div>
+</section>
+
+      <div class="map-layout">
+        <div id="island-map" class="island-map" role="application" aria-label="Interactive map of Solomon Islands"></div>
+        <section class="map-details" aria-live="polite" aria-labelledby="selected-island">
+          <h2 id="selected-island">Choose an island</h2>
+          <p id="map-hint">Select a highlighted island zone to view projects.</p>
+          <div id="project-results"></div>
+          <p id="map-error" class="form-error" role="alert" hidden></p>
+        </section>
+      </div>
+      <p class="map-credit">Map tiles © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>.</p>
+    </section>
+
+
+  </main>
+  <footer class="site-footer">
+  <div class="footer-main wrap">
+    <div class="footer-identity">
+      <a class="footer-brand" href="/" aria-label="Solomon Rise &amp; Care home">
+        <img src="brand/srca-wordmark-white.svg" alt="" width="204" height="69">
+      </a>
+      <p class="footer-tagline">Rising together. Caring forever.</p>
+      <p class="footer-description">Working alongside communities to support learning, essential needs, and opportunity.</p>
+    </div>
+    <nav class="footer-links" aria-label="Explore SR&amp;C">
+      <h2 class="footer-heading">Explore</h2>
+      <a href="/">Home</a>
+      <a href="/map">Our Work</a>
+    </nav>
+    <nav class="footer-links" aria-label="Get involved">
+      <h2 class="footer-heading">Get involved</h2>
+      <a class="footer-action-link" href="/partner">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m3 9 4.5-4 4 1.5L13 8l1.5-1.5L18.5 5 22 9l-3.2 3.2"/><path d="M3 9l7 7 2-2 2 2 2-2 2 2 3-3"/><path d="m7.5 5 3.5 3.5m4.5-2L12 10.5l2 2"/></svg>
+        <span>Partner with us</span>
+      </a>
+      <a class="footer-action-link" href="/field">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg>
+        <span>Field worker app</span>
+      </a>
+      <a class="footer-action-link" href="/admin/login">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5"/></svg>
+        <span>Staff sign in</span>
+      </a>
+    </nav>
+  </div>
+  <div class="footer-bottom wrap">
+    <p class="footer-copyright">© 2026 Solomon Rise &amp; Care</p>
+    <p class="footer-privacy"><strong>Community safety:</strong> Public pages show island-level areas only. Exact project locations and funding amounts are never published.</p>
+  </div>
+</footer>
+
+  
+  
+  
+
+
+</template>
+<template id="page-about">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <a class="brand" href="/" aria-label="Solomon Rise &amp; Care home">
+    <img src="brand/srca-wordmark.svg" alt="" width="176" height="60">
+  </a>
+  <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+    <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span data-nav-label>Menu</span>
+  </button>
+  <nav id="primary-navigation" aria-label="Main navigation">
+    <a href="/about" aria-current="page">About Us</a>
+    <a href="/map">Our Work</a>
+    <a href="/partnerships">Partnerships</a>
+    <a class="nav-partner" href="/partner">Partner with us</a>
+  </nav>
+</header>
+
+  <nav class="nav-submenu" aria-label="About Us navigation">
+    <span class="nav-submenu-title" aria-hidden="true">About Us</span>
+    <div class="nav-submenu-links">
+      <a href="/about#mission-values">Mission &amp; Values</a>
+      <a href="/about#programs">Three Pillars</a>
+      <a href="/about#founders">Our Founders</a>
+    </div>
+  </nav>
+
+
+  <main id="main" class="about-page">
+    <section id="mission-values" class="section wrap about-intro" aria-labelledby="mission-title">
+      <div class="section-heading">
+        <p class="eyebrow">About us</p>
+        <h1 id="mission-title">Our mission &amp; values</h1>
+        <p class="about-lead">Solomon Rise &amp; Care is a nonprofit association serving vulnerable families and communities in the Solomon Islands through faith, service and practical support.</p>
+      </div>
+      <div class="about-two-column mission-vision-grid">
+        <article class="mission-vision-card">
+          <div class="mission-vision-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="23" cy="25" r="16"/><circle cx="23" cy="25" r="10"/><circle cx="23" cy="25" r="4"/><path d="M23 25 40 8m-1 0h4v5m-4-5V4"/></svg>
+          </div>
+          <h2>Our vision</h2>
+          <p>To uplift families in the Solomon Islands by bridging the gap between need and opportunity, empowering lives of dignity, faith, and self-reliance.</p>
+        </article>
+        <article class="mission-vision-card">
+          <div class="mission-vision-icon">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 34 9 19a9 9 0 0 1 13-12l2 2 2-2a9 9 0 0 1 13 12L24 34Z"/><path d="M8 40h32M18 24l4 4 8-9"/></svg>
+          </div>
+          <h2>Our mission</h2>
+          <p>We support education from nursery to Form 7, repair vulnerable families' homes, improve access to clean water and sanitation, and provide humanitarian assistance in partnership with The Church of Jesus Christ of Latter-day Saints and charitable donors.</p>
+          <p>Our mission is guided by gospel principles, humility and a commitment to sustainable change, one family at a time.</p>
+        </article>
+      </div>
+      <h2 id="core-values" class="about-values-title">Our core values</h2>
+      <dl class="values-orbit">
+        <div class="value-item"><dt>Faith in Action</dt><dd>Rooted in gospel-centred service.</dd></div>
+        <div class="value-item"><dt>Compassion</dt><dd>Listen with empathy and act with respect.</dd></div>
+        <div class="value-item"><dt>Integrity</dt><dd>Honesty and accountability in every decision.</dd></div>
+        <div class="value-item"><dt>Self-Reliance</dt><dd>Help families sustain their own progress.</dd></div>
+        <div class="value-item"><dt>Family-Centred Support</dt><dd>Strong families build strong communities.</dd></div>
+      </dl>
+    </section>
+
+    <section id="programs" class="section wrap about-programs" aria-labelledby="programs-title">
+      <div class="section-heading">
+        <p class="eyebrow">What we do</p>
+        <h2 id="programs-title">Our Three Pillars</h2>
+      </div>
+      <div class="program-list">
+        <article class="program-item">
+          <div class="program-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 13c-6-6-11-7-18-5v27c7-2 12-1 18 5m0-27c6-6 11-7 18-5v27c-7-2-12-1-18 5m0-27v27M11 15c3 0 5 1 8 3m-8 5c3 0 5 1 8 3m10-8c3-2 5-3 8-3m-8 11c3-2 5-3 8-3"/></svg></div>
+          <div><h3>Education</h3><p>Tuition from nursery through Form 7, including authorized Church P-13 support, school essentials, student mentoring, and higher education or vocational training where possible.</p></div>
+        </article>
+        <article class="program-item">
+          <div class="program-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M5 24 24 7l19 17M10 20v21h28V20M19 41V29h10v12M34 10v6M16 19h16"/></svg></div>
+          <div><h3>Basic Human Needs</h3><p>Safe housing through home repairs and disaster reinforcement; clean water and sanitation through water tanks, washing facilities and hygiene initiatives; and humanitarian assistance for vulnerable families and communities in times of need.</p></div>
+        </article>
+        <article class="program-item">
+          <div class="program-icon"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="15" width="36" height="27" rx="3"/><path d="M17 15V9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6M6 25h36M20 25v5h8v-5"/></svg></div>
+          <div><h3>Job Creation</h3><p>Starting small businesses and employing local community members to develop practical work experience, business skills and the confidence to eventually run their own businesses and build lasting economic self-reliance.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="community" class="section wrap about-community" aria-labelledby="community-title">
+      <div class="section-heading"><h2 id="community-title">Who we serve and how we work</h2></div>
+      <div class="about-two-column">
+        <div>
+          <h3>Our community</h3>
+          <p>Our primary beneficiaries are members of The Church of Jesus Christ of Latter-day Saints in the Solomon Islands. We also extend assistance to the wider community when directed by Church leadership.</p>
+          <p>Local Church leaders, Relief Society sisters and ministering assignments help identify needs. A committee guides decisions in consultation with donors and partners. Active Church members are engaged in projects, supporting livelihoods alongside service.</p>
+        </div>
+        <div>
+          <h3>Our work to date</h3>
+          <ul class="about-list">
+            <li>Educational sponsorships for children and youth.</li>
+            <li>Water tanks and sanitation facilities in rural communities.</li>
+            <li>Housing repairs for vulnerable families.</li>
+            <li>Emergency relief during natural disasters.</li>
+          </ul>
+          <h3>Looking ahead</h3>
+          <p>We plan to expand educational sponsorships, increase rural water and sanitation projects, and establish sustainable funding mechanisms for long-term humanitarian and educational support.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="founders" class="section founders-section" aria-labelledby="founders-title">
+      <div class="wrap founders-layout">
+        <figure class="founders-photo"><div class="founders-photo-frame"><img src="images/coast.png" alt="Illustrative coastal school"></div></figure><div class="founders-copy"><h2 id="founders-title">Our founders</h2><p>In this fictional example, local educators and volunteers founded a partnership to support learning, safe water and livelihoods across the islands.</p></div></div></section>
+
+    <section class="section wrap about-accountability" aria-labelledby="accountability-title">
+      <div class="section-heading"><h2 id="accountability-title">Financial oversight &amp; accountability</h2></div>
+      <div class="about-two-column">
+        <article>
+          <h3>Responsible stewardship</h3>
+          <p>We use cash-based accounting, submit monthly reports to donors and authorities, and review and approve expenditures.</p>
+        </article>
+        <article>
+          <h3>With gratitude</h3>
+          <p>We acknowledge The Church of Jesus Christ of Latter-day Saints, local Church leaders, Relief Society sisters, volunteers, and the families and community members who contribute their talents and faith.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap about-contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2><a href="/partner">Explore a simulated partnership inquiry</a>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-main wrap">
+    <div class="footer-identity">
+      <a class="footer-brand" href="/" aria-label="Solomon Rise &amp; Care home">
+        <img src="brand/srca-wordmark-white.svg" alt="" width="204" height="69">
+      </a>
+      <p class="footer-tagline">Rising together. Caring forever.</p>
+      <p class="footer-description">Working alongside communities to support learning, essential needs, and opportunity.</p>
+    </div>
+    <nav class="footer-links" aria-label="Explore SR&amp;C">
+      <h2 class="footer-heading">Explore</h2>
+      <a href="/">Home</a>
+      <a href="/map">Our Work</a>
+    </nav>
+    <nav class="footer-links" aria-label="Get involved">
+      <h2 class="footer-heading">Get involved</h2>
+      <a class="footer-action-link" href="/partner">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m3 9 4.5-4 4 1.5L13 8l1.5-1.5L18.5 5 22 9l-3.2 3.2"/><path d="M3 9l7 7 2-2 2 2 2-2 2 2 3-3"/><path d="m7.5 5 3.5 3.5m4.5-2L12 10.5l2 2"/></svg>
+        <span>Partner with us</span>
+      </a>
+      <a class="footer-action-link" href="/field">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg>
+        <span>Field worker app</span>
+      </a>
+      <a class="footer-action-link" href="/admin/login">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5"/></svg>
+        <span>Staff sign in</span>
+      </a>
+    </nav>
+  </div>
+  <div class="footer-bottom wrap">
+    <p class="footer-copyright">© 2026 Solomon Rise &amp; Care</p>
+    <p class="footer-privacy"><strong>Community safety:</strong> Public pages show island-level areas only. Exact project locations and funding amounts are never published.</p>
+  </div>
+</footer>
+
+
+
+</template>
+<template id="page-map">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <a class="brand" href="/" aria-label="Solomon Rise &amp; Care home">
+    <img src="brand/srca-wordmark.svg" alt="" width="176" height="60">
+  </a>
+  <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+    <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span data-nav-label>Menu</span>
+  </button>
+  <nav id="primary-navigation" aria-label="Main navigation">
+    <a href="/about">About Us</a>
+    <a href="/map" aria-current="page">Our Work</a>
+    <a href="/partnerships">Partnerships</a>
+    <a class="nav-partner" href="/partner">Partner with us</a>
+  </nav>
+</header>
+
+
+  <main id="main" class="wrap page-wrap">
+    <div class="page-intro">
+      <p class="eyebrow">Projects &amp; Businesses</p>
+      <h1>Explore our work by island.</h1>
+      <p>Discover our community projects and job-creation initiatives across the Solomon Islands.</p>
+      <p>Choose an island zone to see active projects and field photos approved for public sharing.</p>
+      <p class="privacy-note">The map is intentionally limited to regional island areas. It does not show exact project locations.</p>
+    </div>
+    <section class="island-choices" aria-labelledby="island-choices-title">
+  <div class="island-choices-heading">
+    <h2 id="island-choices-title">Choose an island zone</h2>
+    <p>Select a zone here or directly on the map.</p>
+  </div>
+  <div id="island-choice-buttons" class="island-choice-buttons" role="group" aria-label="Island zones">
+    <p class="muted">Loading island zones…</p>
+  </div>
+</section>
+
+    <div class="map-layout">
+      <div id="island-map" class="island-map" role="application" aria-label="Interactive map of Solomon Islands"></div>
+      <section class="map-details" aria-live="polite" aria-labelledby="selected-island">
+        <h2 id="selected-island">Choose an island</h2>
+        <p id="map-hint">Select a highlighted island zone to view projects.</p>
+        <div id="project-results"></div>
+        <p id="map-error" class="form-error" role="alert" hidden></p>
+      </section>
+    </div>
+    <p class="map-credit">Map tiles © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>.</p>
+    <section class="pillar-work" aria-labelledby="pillar-work-title">
+      <div class="pillar-work-heading">
+        <p class="eyebrow">From the field</p>
+        <h2 id="pillar-work-title">Our work, organized by focus area</h2>
+        <p class="muted">See how education, clean water and shelter, and job creation support families across the Solomon Islands.</p>
+      </div>
+
+      <section class="pillar-section" aria-labelledby="education-title">
+        <div class="pillar-section-heading">
+          <div>
+            <p class="eyebrow">Focus area 1</p>
+            <h3 id="education-title">Education</h3>
+            <p>Helping children stay in school with fees, essentials, and mentoring.</p>
+          </div>
+          <div class="education-summary">
+            <article class="pillar-fact pillar-fact--blue">
+              <p class="pillar-fact-value"><span data-count-up data-target="977" aria-hidden="true">977</span><span class="sr-only">977</span></p>
+              <p class="pillar-fact-label">children and youth in school this year</p>
+            </article>
+            <div class="education-support">
+              <h4>Education support includes</h4>
+              <dl>
+                <div><dt>School fees</dt><dd>Nursery through Form 7</dd></div>
+                <div><dt>Church funds</dt><dd>Authorized P-13 education funds</dd></div>
+                <div><dt>Essentials</dt><dd>Uniforms, books, and supplies</dd></div>
+                <div><dt>Mentoring</dt><dd>Academic and spiritual growth</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+        <h4 class="pillar-gallery-heading">Education in the community</h4>
+        <div class="project-photo-grid pillar-gallery-grid"><figure class="project-photo" data-reveal><a class="project-photo-link" href="images/coast.png" data-caption="Coastal learning space"><img src="images/coast.png" alt="Coastal learning space" loading="lazy"><span class="project-photo-expand">↗</span></a><figcaption><span>Illustration</span><strong>Coastal learning space</strong></figcaption></figure></div>
+      </section>
+
+      <section class="pillar-section" aria-labelledby="water-shelter-title">
+        <div class="pillar-section-heading">
+          <div>
+            <p class="eyebrow">Focus area 2</p>
+            <h3 id="water-shelter-title">Clean water &amp; shelter</h3>
+            <p>Safer homes, clean water and sanitation, and practical support for families.</p>
+          </div>
+          <div class="pillar-fact-grid">
+            <article class="pillar-fact pillar-fact--blue">
+              <p class="pillar-fact-kicker">Clean water</p>
+              <p class="pillar-fact-value"><span data-count-up data-target="105" aria-hidden="true">105</span><span class="sr-only">105</span></p>
+              <p class="pillar-fact-label">WASH stations built at members’ homes</p>
+            </article>
+            <article class="pillar-fact pillar-fact--green">
+              <p class="pillar-fact-kicker">Safe homes</p>
+              <p class="pillar-fact-value pillar-fact-word">Repairs</p>
+              <p class="pillar-fact-label">Fixing and rebuilding homes for widows, older adults, and single parents</p>
+            </article>
+            <article class="pillar-fact pillar-fact--gold">
+              <p class="pillar-fact-kicker">Food support</p>
+              <p class="pillar-fact-value"><span data-count-up data-target="65" aria-hidden="true">65</span><span class="sr-only">65</span></p>
+              <p class="pillar-fact-label">widows and single mothers receiving food support</p>
+            </article>
+            <article class="pillar-fact pillar-fact--navy">
+              <p class="pillar-fact-kicker">People served</p>
+              <p class="pillar-fact-value"><span data-count-up data-target="450" data-suffix="+" aria-hidden="true">450+</span><span class="sr-only">More than 450</span></p>
+              <p class="pillar-fact-label">people with safe water and sanitation</p>
+            </article>
+          </div>
+        </div>
+        <h4 class="pillar-gallery-heading">Water and shelter projects</h4>
+        <div class="project-photo-grid pillar-gallery-grid"><figure class="project-photo" data-reveal><a class="project-photo-link" href="images/map-sample-water.jpg" data-caption="Rural water pump"><img src="images/map-sample-water.jpg" alt="Rural water pump" loading="lazy"><span class="project-photo-expand">↗</span></a><figcaption><span>Illustration</span><strong>Rural water pump</strong></figcaption></figure></div>
+      </section>
+
+      <section class="pillar-section" aria-labelledby="job-creation-title">
+        <div class="pillar-section-heading">
+          <div>
+            <p class="eyebrow">Focus area 3</p>
+            <h3 id="job-creation-title">Job creation</h3>
+            <p>Creating local jobs first, then helping people build a business from experience.</p>
+          </div>
+          <div class="pillar-fact-grid">
+            <article class="pillar-fact pillar-fact--navy">
+              <p class="pillar-fact-value"><span data-count-up data-target="110" aria-hidden="true">110</span><span class="sr-only">110</span></p>
+              <p class="pillar-fact-label">local employees, all Church members</p>
+            </article>
+            <article class="pillar-fact pillar-fact--blue">
+              <p class="pillar-fact-kicker">Each year</p>
+              <p class="pillar-fact-value"><span data-count-up data-target="9000" data-prefix="~" aria-hidden="true">~9,000</span><span class="sr-only">About 9,000</span></p>
+              <p class="pillar-fact-label">young Solomon Islanders enter the job market</p>
+            </article>
+            <article class="pillar-fact pillar-fact--green">
+              <p class="pillar-fact-kicker">Each year</p>
+              <p class="pillar-fact-value"><span data-count-up data-target="2100" data-prefix="~" aria-hidden="true">~2,100</span><span class="sr-only">About 2,100</span></p>
+              <p class="pillar-fact-label">formal jobs are created</p>
+            </article>
+            <article class="pillar-fact pillar-fact--gold">
+              <p class="pillar-fact-value"><span data-count-up data-target="600" data-suffix="+" aria-hidden="true">600+</span><span class="sr-only">More than 600</span></p>
+              <p class="pillar-fact-label">microloans provided to start small businesses</p>
+            </article>
+          </div>
+        </div>
+        <p class="job-lesson-model">Our new model: <strong>a job first, then a business.</strong></p>
+        <h4 class="pillar-gallery-heading">Local work and livelihoods</h4>
+        <div class="project-photo-grid pillar-gallery-grid"><figure class="project-photo" data-reveal><a class="project-photo-link" href="images/map-sample-skills.jpg" data-caption="Workshop tools"><img src="images/map-sample-skills.jpg" alt="Workshop tools" loading="lazy"><span class="project-photo-expand">↗</span></a><figcaption><span>Illustration</span><strong>Workshop tools</strong></figcaption></figure></div>
+      </section>
+
+      <dialog class="project-lightbox" aria-labelledby="project-photo-caption">
+        <button class="project-lightbox-close" type="button" aria-label="Close photo">×</button>
+        <button class="project-lightbox-prev" type="button" aria-label="Previous photo">‹</button>
+        <img alt="">
+        <button class="project-lightbox-next" type="button" aria-label="Next photo">›</button>
+        <p id="project-photo-caption"></p>
+      </dialog>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-main wrap">
+    <div class="footer-identity">
+      <a class="footer-brand" href="/" aria-label="Solomon Rise &amp; Care home">
+        <img src="brand/srca-wordmark-white.svg" alt="" width="204" height="69">
+      </a>
+      <p class="footer-tagline">Rising together. Caring forever.</p>
+      <p class="footer-description">Working alongside communities to support learning, essential needs, and opportunity.</p>
+    </div>
+    <nav class="footer-links" aria-label="Explore SR&amp;C">
+      <h2 class="footer-heading">Explore</h2>
+      <a href="/">Home</a>
+      <a href="/map">Our Work</a>
+    </nav>
+    <nav class="footer-links" aria-label="Get involved">
+      <h2 class="footer-heading">Get involved</h2>
+      <a class="footer-action-link" href="/partner">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m3 9 4.5-4 4 1.5L13 8l1.5-1.5L18.5 5 22 9l-3.2 3.2"/><path d="M3 9l7 7 2-2 2 2 2-2 2 2 3-3"/><path d="m7.5 5 3.5 3.5m4.5-2L12 10.5l2 2"/></svg>
+        <span>Partner with us</span>
+      </a>
+      <a class="footer-action-link" href="/field">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg>
+        <span>Field worker app</span>
+      </a>
+      <a class="footer-action-link" href="/admin/login">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5"/></svg>
+        <span>Staff sign in</span>
+      </a>
+    </nav>
+  </div>
+  <div class="footer-bottom wrap">
+    <p class="footer-copyright">© 2026 Solomon Rise &amp; Care</p>
+    <p class="footer-privacy"><strong>Community safety:</strong> Public pages show island-level areas only. Exact project locations and funding amounts are never published.</p>
+  </div>
+</footer>
+
+  
+  
+  
+  
+
+
+</template>
+<template id="page-partnerships">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <a class="brand" href="/" aria-label="Solomon Rise &amp; Care home">
+    <img src="brand/srca-wordmark.svg" alt="" width="176" height="60">
+  </a>
+  <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+    <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span data-nav-label>Menu</span>
+  </button>
+  <nav id="primary-navigation" aria-label="Main navigation">
+    <a href="/about">About Us</a>
+    <a href="/map">Our Work</a>
+    <a href="/partnerships" aria-current="page">Partnerships</a>
+    <a class="nav-partner" href="/partner">Partner with us</a>
+  </nav>
+</header>
+
+
+  <main id="main" class="wrap page-wrap">
+    <section class="page-intro">
+      <p class="eyebrow">Working together</p>
+      <h1>Partnerships</h1>
+      <p>We welcome individuals and organizations who want to support locally led education, essential needs and job creation across the Solomon Islands.</p>
+      <a class="partnership-inline-cta" href="/partner">Interested in partnering? Start an inquiry <span aria-hidden="true">→</span></a>
+    </section>
+    <section aria-labelledby="partnership-types-title">
+      <h2 id="partnership-types-title">Ways to collaborate</h2>
+      <div class="pillar-grid partnership-types">
+        <article class="founder-card">
+          <h3>Donors &amp; funders</h3>
+          <p>Support community priorities through funding, grants or material resources.</p>
+        </article>
+        <article class="founder-card">
+          <h3>Businesses &amp; organizations</h3>
+          <p>Share skills, equipment, services and opportunities that strengthen local livelihoods.</p>
+        </article>
+        <article class="founder-card">
+          <h3>Universities &amp; institutions</h3>
+          <p>Explore educational collaboration, research and practical projects alongside local communities.</p>
+        </article>
+      </div>
+    </section>
+    <section id="partner-inquiry" class="partner-callout">
+      <div>
+        <h2>Partner with us!</h2>
+        <p class="partner-callout-copy">Tell us how you would like to support our work in the Solomon Islands. Our team will review your inquiry.</p>
+      </div>
+      <a class="button partner-inquiry-button" href="/partner">Start a partnership inquiry <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="section partnership-logo-section" aria-labelledby="partner-profiles-title">
+      <h2 id="partner-profiles-title">Our partners</h2>
+      <p class="partner-placeholder-note">These logo concepts are placeholders while SR&amp;C confirms and updates this section with real partner information.</p>
+      
+      <div class="partner-logo-marquee" aria-label="Illustrative placeholder partner logos">
+        <div class="partner-logo-track">
+          
+            <div class="partner-logo-set" >
+              
+                <div class="partner-logo-tile partner-logo-tile--1" role=&#34;img&#34; aria-label=&#34;Placeholder logo concept: PacificAid Partners&#34;></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--2" role=&#34;img&#34; aria-label=&#34;Placeholder logo concept: Solomon Care Foundation&#34;></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--3" role=&#34;img&#34; aria-label=&#34;Placeholder logo concept: Island Support Initiative&#34;></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--4" role=&#34;img&#34; aria-label=&#34;Placeholder logo concept: Oceanic Relief Alliance&#34;></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--5" role=&#34;img&#34; aria-label=&#34;Placeholder logo concept: Blue Pacific Solutions&#34;></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--6" role=&#34;img&#34; aria-label=&#34;Placeholder logo concept: Pacific Health Collaborative&#34;></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--7" role=&#34;img&#34; aria-label=&#34;Placeholder logo concept: Helping Hands International&#34;></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--8" role=&#34;img&#34; aria-label=&#34;Placeholder logo concept: Solomon Islands Development Partners&#34;></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--9" role=&#34;img&#34; aria-label=&#34;Placeholder logo concept: Community First Alliance&#34;></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--10" role=&#34;img&#34; aria-label=&#34;Placeholder logo concept: Island Progress Foundation&#34;></div>
+              
+            </div>
+          
+            <div class="partner-logo-set" aria-hidden=&#34;true&#34;>
+              
+                <div class="partner-logo-tile partner-logo-tile--1" ></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--2" ></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--3" ></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--4" ></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--5" ></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--6" ></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--7" ></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--8" ></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--9" ></div>
+              
+                <div class="partner-logo-tile partner-logo-tile--10" ></div>
+              
+            </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+  <div class="footer-main wrap">
+    <div class="footer-identity">
+      <a class="footer-brand" href="/" aria-label="Solomon Rise &amp; Care home">
+        <img src="brand/srca-wordmark-white.svg" alt="" width="204" height="69">
+      </a>
+      <p class="footer-tagline">Rising together. Caring forever.</p>
+      <p class="footer-description">Working alongside communities to support learning, essential needs, and opportunity.</p>
+    </div>
+    <nav class="footer-links" aria-label="Explore SR&amp;C">
+      <h2 class="footer-heading">Explore</h2>
+      <a href="/">Home</a>
+      <a href="/map">Our Work</a>
+    </nav>
+    <nav class="footer-links" aria-label="Get involved">
+      <h2 class="footer-heading">Get involved</h2>
+      <a class="footer-action-link" href="/partner">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m3 9 4.5-4 4 1.5L13 8l1.5-1.5L18.5 5 22 9l-3.2 3.2"/><path d="M3 9l7 7 2-2 2 2 2-2 2 2 3-3"/><path d="m7.5 5 3.5 3.5m4.5-2L12 10.5l2 2"/></svg>
+        <span>Partner with us</span>
+      </a>
+      <a class="footer-action-link" href="/field">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg>
+        <span>Field worker app</span>
+      </a>
+      <a class="footer-action-link" href="/admin/login">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5"/></svg>
+        <span>Staff sign in</span>
+      </a>
+    </nav>
+  </div>
+  <div class="footer-bottom wrap">
+    <p class="footer-copyright">© 2026 Solomon Rise &amp; Care</p>
+    <p class="footer-privacy"><strong>Community safety:</strong> Public pages show island-level areas only. Exact project locations and funding amounts are never published.</p>
+  </div>
+</footer>
+
+
+
+</template>
+<template id="page-partner">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <a class="brand" href="/" aria-label="Solomon Rise &amp; Care home">
+    <img src="brand/srca-wordmark.svg" alt="" width="176" height="60">
+  </a>
+  <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+    <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span data-nav-label>Menu</span>
+  </button>
+  <nav id="primary-navigation" aria-label="Main navigation">
+    <a href="/about">About Us</a>
+    <a href="/map">Our Work</a>
+    <a href="/partnerships">Partnerships</a>
+    <a class="nav-partner" href="/partner" aria-current="page">Partner with us</a>
+  </nav>
+</header>
+
+
+  <main id="main" class="wrap page-wrap narrow-wrap">
+    <div class="page-intro">
+      <p class="eyebrow">Work with SR&amp;C</p>
+      <h1>Start a partnership conversation.</h1>
+      <p>Tell us a little about your organization and the kind of collaboration you have in mind. Use fictional details only. Nothing is sent.</p>
+    </div>
+    
+      <form autocomplete="off" class="form-panel partner-form" method="post" data-action="/partner">
+        
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="organization_name">Organization</label>
+            <input id="organization_name" name="organization_name" autocomplete="off" required maxlength="160" value="">
+            
+          </div>
+          <div class="form-field">
+            <label for="contact_name">Contact name</label>
+            <input id="contact_name" name="contact_name" autocomplete="off" required maxlength="120" value="">
+            
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="off" required maxlength="255" value="">
+            
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone <span class="optional">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="off" maxlength="40" value="">
+          </div>
+          <div class="form-field">
+            <label for="location">US state or country</label>
+            <input id="location" name="location" autocomplete="off" required maxlength="100" placeholder="e.g. Oregon, United States" value="">
+            
+          </div>
+          <div class="form-field">
+            <label for="partner_type">Partner type</label>
+            <select id="partner_type" name="partner_type" required>
+              <option value="">Choose one</option>
+              
+                <option value="donor" >Donor</option>
+              
+                <option value="funder" >Funder</option>
+              
+                <option value="university" >University</option>
+              
+                <option value="business" >Business</option>
+              
+                <option value="other" >Other</option>
+              
+            </select>
+            
+          </div>
+          <div class="form-field form-span">
+            <label for="pillar_id">Pillar of interest <span class="optional">(optional)</span></label>
+            <select id="pillar_id" name="pillar_id">
+              <option value="">Choose one</option>
+              
+                <option value="1" >Education</option>
+              
+                <option value="2" >Basic Human Needs</option>
+              
+                <option value="3" >Job Creation</option>
+              
+            </select>
+          </div>
+          <div class="form-field form-span">
+            <label for="message">How would you like to collaborate?</label>
+            <textarea id="message" name="message" rows="5" required maxlength="3000"></textarea>
+            
+          </div>
+          <div class="form-field form-span">
+            <label class="check-row" for="consent_to_contact">
+              <input id="consent_to_contact" name="consent_to_contact" type="checkbox" required >
+              <span>Simulate permission to contact this fictional partner.</span>
+            </label>
+            
+          </div>
+        </div>
+        <button class="button button-submit" type="submit">Submit demo inquiry</button>
+        <p class="form-footnote">Nothing is sent. Refresh or reset to clear this inquiry.</p>
+      </form>
+    
+  </main>
+  <footer class="site-footer">
+  <div class="footer-main wrap">
+    <div class="footer-identity">
+      <a class="footer-brand" href="/" aria-label="Solomon Rise &amp; Care home">
+        <img src="brand/srca-wordmark-white.svg" alt="" width="204" height="69">
+      </a>
+      <p class="footer-tagline">Rising together. Caring forever.</p>
+      <p class="footer-description">Working alongside communities to support learning, essential needs, and opportunity.</p>
+    </div>
+    <nav class="footer-links" aria-label="Explore SR&amp;C">
+      <h2 class="footer-heading">Explore</h2>
+      <a href="/">Home</a>
+      <a href="/map">Our Work</a>
+    </nav>
+    <nav class="footer-links" aria-label="Get involved">
+      <h2 class="footer-heading">Get involved</h2>
+      <a class="footer-action-link" href="/partner">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m3 9 4.5-4 4 1.5L13 8l1.5-1.5L18.5 5 22 9l-3.2 3.2"/><path d="M3 9l7 7 2-2 2 2 2-2 2 2 3-3"/><path d="m7.5 5 3.5 3.5m4.5-2L12 10.5l2 2"/></svg>
+        <span>Partner with us</span>
+      </a>
+      <a class="footer-action-link" href="/field">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg>
+        <span>Field worker app</span>
+      </a>
+      <a class="footer-action-link" href="/admin/login">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5"/></svg>
+        <span>Staff sign in</span>
+      </a>
+    </nav>
+  </div>
+  <div class="footer-bottom wrap">
+    <p class="footer-copyright">© 2026 Solomon Rise &amp; Care</p>
+    <p class="footer-privacy"><strong>Community safety:</strong> Public pages show island-level areas only. Exact project locations and funding amounts are never published.</p>
+  </div>
+</footer>
+
+  
+
+
+</template>
+<template id="page-thanks">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+  <a class="brand" href="/" aria-label="Solomon Rise &amp; Care home">
+    <img src="brand/srca-wordmark.svg" alt="" width="176" height="60">
+  </a>
+  <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+    <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span data-nav-label>Menu</span>
+  </button>
+  <nav id="primary-navigation" aria-label="Main navigation">
+    <a href="/about">About Us</a>
+    <a href="/map">Our Work</a>
+    <a href="/partnerships">Partnerships</a>
+    <a class="nav-partner" href="/partner">Partner with us</a>
+  </nav>
+</header>
+
+
+  <main id="main" class="wrap page-wrap narrow-wrap">
+    <div class="page-intro">
+      <p class="eyebrow">Work with SR&amp;C</p>
+      <h1>Start a partnership conversation.</h1>
+      <p>Tell us a little about your organization and the kind of collaboration you have in mind. Use fictional details only. Nothing is sent.</p>
+    </div>
+    
+      <section class="success-panel" role="status">
+        <h2>Thank you for reaching out.</h2>
+        <p>Your sample inquiry is now in the demo dashboard. No message was sent.</p>
+      </section>
+    
+  </main>
+  <footer class="site-footer">
+  <div class="footer-main wrap">
+    <div class="footer-identity">
+      <a class="footer-brand" href="/" aria-label="Solomon Rise &amp; Care home">
+        <img src="brand/srca-wordmark-white.svg" alt="" width="204" height="69">
+      </a>
+      <p class="footer-tagline">Rising together. Caring forever.</p>
+      <p class="footer-description">Working alongside communities to support learning, essential needs, and opportunity.</p>
+    </div>
+    <nav class="footer-links" aria-label="Explore SR&amp;C">
+      <h2 class="footer-heading">Explore</h2>
+      <a href="/">Home</a>
+      <a href="/map">Our Work</a>
+    </nav>
+    <nav class="footer-links" aria-label="Get involved">
+      <h2 class="footer-heading">Get involved</h2>
+      <a class="footer-action-link" href="/partner">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m3 9 4.5-4 4 1.5L13 8l1.5-1.5L18.5 5 22 9l-3.2 3.2"/><path d="M3 9l7 7 2-2 2 2 2-2 2 2 3-3"/><path d="m7.5 5 3.5 3.5m4.5-2L12 10.5l2 2"/></svg>
+        <span>Partner with us</span>
+      </a>
+      <a class="footer-action-link" href="/field">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg>
+        <span>Field worker app</span>
+      </a>
+      <a class="footer-action-link" href="/admin/login">
+        <svg class="footer-action-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.2 3.2-5 7-5s6.3 1.8 7 5"/></svg>
+        <span>Staff sign in</span>
+      </a>
+    </nav>
+  </div>
+  <div class="footer-bottom wrap">
+    <p class="footer-copyright">© 2026 Solomon Rise &amp; Care</p>
+    <p class="footer-privacy"><strong>Community safety:</strong> Public pages show island-level areas only. Exact project locations and funding amounts are never published.</p>
+  </div>
+</footer>
+
+  
+
+
+</template>
+<template id="page-admin-login">
+  <main class="login-wrap">
+    <a class="login-brand" href="/"><img src="brand/srca-inline.svg" alt="" width="44" height="44"><span>SR&amp;C Administration</span></a>
+    <section class="login-card">
+      <p class="eyebrow">Simulated staff access</p><h1>Sign in</h1><p class="muted">Explore the admin workspace as a fictional administrator. No credentials required.</p><form data-action="/admin/login"><button class="button button-blue full-width">Enter Admin Demo</button></form></section>
+    <a class="back-link" href="/">← Back to public site</a>
+  </main>
+
+
+</template>
+<template id="page-field">
+  <a class="skip-link" href="#field-form">Skip to form</a>
+  <header class="field-topbar">
+    <a class="brand" href="/"><img src="brand/srca-inline.svg" alt="" width="36" height="36"><span>SR&amp;C Field</span></a>
+    <div class="field-header-actions">
+      <span id="network-status" role="status" class="network-status">Simulated sync</span>
+      <details id="worker-menu" class="field-worker-menu" hidden>
+        <summary aria-label="Worker account"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></summary>
+        <div class="field-worker-menu-panel"><button id="switch-worker" class="button button-small button-outline" type="button">Switch worker</button></div>
+      </details>
+    </div>
+  </header>
+  <main id="field-form" class="field-main">
+    <p id="offline-explanation" class="field-offline-explanation" role="status" hidden>Simulated offline mode. Refresh clears the queue.</p>
+    <div id="field-status-row" class="field-status-row" hidden>
+      <p id="worker-cache-status" class="field-banner" role="status">Enter your access code to load assigned projects.</p>
+      <p id="queue-status" class="field-banner queue-status-clear" role="status" aria-live="polite">Items waiting to sync: 0</p>
+      <button id="sync-now" class="button button-small button-outline" type="button">Sync now</button>
+    </div>
+    <form autocomplete="off" id="worker-access" class="form-panel">
+      <h1>Choose a demo worker</h1><div class="form-field"><label for="worker-code">Simulated sign-in</label><select id="worker-code" required></select></div><small>Only active fictional workers are listed.</small>
+      <button class="button button-blue" type="submit">Continue</button>
+      <p id="access-message" role="status"></p>
+    </form>
+    <div id="worker-workspace" hidden>
+    <nav class="field-tabs field-bottom-tabs" aria-label="Field work"><button type="button" id="record-tab" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>New</span></button><button type="button" id="queue-tab" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5"/></svg><span>Sync</span></button></nav>
+    <form autocomplete="off" id="field-entry-form" class="form-panel">
+      <h1>New field record</h1>
+      <div class="form-field">
+        <label for="project-id">Project</label>
+        <span class="field-select"><select id="project-id" required disabled><option value="">Choose a project</option></select></span>
+      </div>
+      <div class="form-field"><label id="record-type-label" for="record-type">Record type</label><select id="record-type" hidden aria-hidden="true" tabindex="-1"><option value="visit">Project visit</option><option value="business">Business metrics</option></select><div class="field-record-types" role="group" aria-labelledby="record-type-label"><button type="button" data-record-type="visit" aria-pressed="true">Project visit</button><button type="button" data-record-type="business" aria-pressed="false">Business metrics</button></div></div>
+      <div class="form-field" id="visit-fields">
+        <label for="work-date">Visit date</label><input id="work-date" type="date" required>
+        <label for="people-served">People served</label><input id="people-served" type="number" min="0" max="10000000" inputmode="numeric" required>
+      </div>
+      <div class="form-field" id="business-fields" hidden>
+        <label for="report-month">Reporting month</label><input id="report-month" type="month" required disabled>
+        <label for="employees">Employees</label><input id="employees" type="number" min="0" max="10000000" inputmode="numeric" required disabled>
+        <label for="hours-worked">Total hours</label><input id="hours-worked" type="number" min="0" max="10000000" step="0.01" inputmode="decimal" required disabled>
+        <label for="monthly-revenue">Revenue (SBD)</label><input id="monthly-revenue" type="number" min="0" max="1000000000" step="0.01" inputmode="decimal" required disabled>
+      </div>
+      <fieldset class="consent-fieldset">
+        <legend>Location (optional)</legend>
+        <button id="capture-gps" type="button" class="button button-outline">Simulate GPS</button>
+        <button id="remove-gps" type="button" class="button button-outline" hidden>Remove GPS</button>
+        <p id="gps-status" role="status">Uses fictional coordinates only.</p>
+        <div class="form-field"><label for="site-name">Village or site name</label><input id="site-name" maxlength="120"></div>
+      </fieldset>
+      <div class="form-field">
+        <label for="photo-file">Sample photos (optional, up to 5)</label><select id="photo-file"><option value="">Add sample photo…</option><option value="water">Water pump</option><option value="skills">Workshop tools</option></select><small id="photo-status">Use fictional consent details only.</small>
+        <ul id="photo-preview" class="photo-preview" aria-live="polite"></ul>
+      </div>
+      <div class="form-field">
+        <label for="caption">Short note <span class="optional">(optional)</span></label><textarea id="caption" rows="3" maxlength="280" placeholder="A short, non-identifying description"></textarea>
+      </div>
+      <fieldset id="photo-consent" class="consent-fieldset" hidden disabled>
+        <legend>Photo consent</legend>
+        <p>Answer for each photo. Photos remain private until reviewed and approved.</p>
+        <div id="photo-consent-items"></div>
+      </fieldset>
+      <button id="save-entry" class="button button-blue full-widthThey" type="submit">Save and simulate sync</button>
+    </form>
+    <section id="field-queue" class="queue-panel" aria-labelledby="queued-title" hidden>
+      <div class="section-title"><div><p class="eyebrow">Simulated sync</p><h2 id="queued-title">Submission queue</h2></div></div>
+      <ul id="queued-items" class="queued-items"></ul>
+    </section>
+    <p id="field-message" class="form-message" role="status" aria-live="polite"></p>
+    </div>
+  </main>
+  
+
+
+</template>
+<!--pages-->
+</body></html>
